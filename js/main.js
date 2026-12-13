@@ -387,11 +387,66 @@ var TC = {
     }
   }
 
+  /* ---------- Globos de información del catálogo ---------- */
+  function iniciarGlobos() {
+    var tips = document.querySelectorAll('.tip');
+    if (!tips.length) return;
+    var header = document.querySelector('.header');
+
+    function ubicar(t) {
+      var b = t.querySelector('.tip__bubble');
+      if (!b) return;
+      t.style.setProperty('--dx', '0px');
+      t.classList.remove('is-below');
+      var tr = t.getBoundingClientRect();
+      var bw = b.offsetWidth, bh = b.offsetHeight;
+      var vw = document.documentElement.clientWidth, m = 12;
+      var caja = t.closest('.cat-page');
+      var der = vw - m, min = m;
+      if (caja) {
+        var cr = caja.getBoundingClientRect();
+        der = Math.min(der, cr.right - 8);
+        min = Math.max(min, cr.left + 8);
+      }
+      var izq = tr.left, dx = 0;
+      if (izq + bw > der) dx = der - (izq + bw);
+      if (izq + dx < min) dx = min - izq;
+      t.style.setProperty('--dx', Math.round(dx) + 'px');
+      var tope = header ? header.getBoundingClientRect().bottom : 0;
+      if (tr.top - bh - 16 < tope) t.classList.add('is-below');
+    }
+    function cerrarTodos(excepto) {
+      for (var i = 0; i < tips.length; i++) {
+        if (tips[i] !== excepto) tips[i].classList.remove('is-open');
+      }
+    }
+    for (var i = 0; i < tips.length; i++) (function (t) {
+      t.addEventListener('mouseenter', function () { ubicar(t); });
+      t.addEventListener('focus', function () { ubicar(t); });
+      t.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var abrir = !t.classList.contains('is-open');
+        cerrarTodos(t);
+        if (abrir) ubicar(t);
+        t.classList.toggle('is-open', abrir);
+      });
+    })(tips[i]);
+    document.addEventListener('click', function () { cerrarTodos(null); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        cerrarTodos(null);
+        if (document.activeElement && document.activeElement.classList.contains('tip')) document.activeElement.blur();
+      }
+    });
+    window.addEventListener('resize', function () { cerrarTodos(null); });
+  }
+
   /* ---------- Inicio ---------- */
   function iniciar() {
     iniciarCarruseles();
     iniciarHojas();
     iniciarTarjetasFlip();
+    iniciarGlobos();
     pintarEstado();
     setInterval(pintarEstado, 60000);
     pintarAnio();
