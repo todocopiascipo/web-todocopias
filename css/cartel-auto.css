@@ -1,0 +1,22 @@
+/* TODOCOPIAS — Cartel para vender tu auto (usa las variables de styles.css) */
+
+/* Beneficios del vinilo */
+.perks { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.perk { background: var(--blanco); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.perk__icon { width: 44px; height: 44px; border-radius: 12px; background: var(--azul-principal); color: var(--blanco); display: flex; align-items: center; justify-content: center; }
+.perk__icon svg { width: 24px; height: 24px; }
+.perk h3 { font-size: 19px; line-height: 1.25; font-weight: 800; color: var(--azul-profundo); }
+.perk p { font-size: 15px; line-height: 1.5; }
+
+/* Vinilo o papel */
+.vs { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.vs__col { border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+.vs__col--vinilo { background: var(--azul-principal); color: var(--blanco); }
+.vs__col--papel { background: var(--blanco); border: 2px dashed #c5cbd8; color: var(--gris-texto); }
+.vs__col h3 { font-size: 22px; font-weight: 800; }
+.vs__col--papel h3 { color: var(--negro); }
+.vs__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.vs__list li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 16px; line-height: 1.45; }
+.vs__list svg { width: 22px; height: 22px; margin-top: 1px; }
+.vs__list b { display: block; font-weight: 700; }
+.vs__col--papel b { color: var(--negro); }
