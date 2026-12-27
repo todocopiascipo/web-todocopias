@@ -1,0 +1,58 @@
+/* TODOCOPIAS — página de plastificados */
+.pend { background: #fff3e0; color: #7a3a04; border-radius: 6px; padding: 0 6px; font-weight: 700; }
+.pl-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.pl-center { margin: 0 auto; text-align: center; align-items: center; }
+
+/* Íconos: trazo azul y un color de acento por producto (--ac) */
+.pl-ic { width: 56px; height: 56px; color: var(--azul-principal); fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pl-card { --ac: #dfeaf8; }
+.pl-card .pl-ic { width: 52px; height: 52px; }
+.pl-card .link-cta { margin-top: -4px; }
+
+/* Carrusel de íconos: el del centro nítido y a color; los de los costados grises, borrosos y transparentes */
+.icar { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.icar[hidden] { display: none; }
+.icar__stage { position: relative; width: 100%; height: 210px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+.icar__item { --o: 0; --s: .7; --step: 168px; position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px;
+  display: flex; align-items: center; justify-content: center; border-radius: 30px; background: var(--blanco); border: 1px solid var(--gris-borde);
+  cursor: pointer; transform: translateX(calc(var(--o) * var(--step))) scale(var(--s));
+  opacity: 0; filter: grayscale(1) blur(5px); pointer-events: none; }
+.icar__item .pl-ic { width: 70px; height: 70px; }
+.icar__item[data-pos="0"] { --s: 1.25; opacity: 1; filter: none; z-index: 3; pointer-events: auto; cursor: default; border-color: transparent;
+  box-shadow: 0 14px 34px rgba(23, 78, 151, .18), 0 0 0 3px var(--ac); }
+.icar__item[data-pos="1"] { --s: .86; opacity: .45; filter: grayscale(1) blur(2px); z-index: 2; pointer-events: auto; }
+.icar__item[data-pos="2"] { --s: .7; opacity: .22; filter: grayscale(1) blur(4px); z-index: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .icar__item { transition: transform .6s cubic-bezier(.2, .7, .2, 1), opacity .6s, filter .6s, box-shadow .6s; }
+  .icar__cap.is-new > * { animation: tcIn .45s ease-out both; }
+}
+.icar__cap { text-align: center; max-width: 560px; min-height: 172px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.icar__title { font-size: 24px; font-weight: 800; color: var(--azul-principal); }
+.icar__text { font-size: 17px; line-height: 1.55; }
+.icar__btns { justify-content: center; margin-top: 6px; }
+.icar__ctrl { display: flex; gap: 12px; }
+.icar__btn { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--azul-principal); background: var(--blanco); color: var(--azul-principal);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.icar__btn:hover { background: var(--azul-principal); color: var(--blanco); }
+.icar__btn svg { width: 22px; height: 22px; }
+.icar__btn .i-play, .icar.is-paused .icar__btn .i-pause { display: none; }
+.icar.is-paused .icar__btn .i-play { display: block; }
+@media (max-width: 640px) {
+  .icar__stage { height: 170px; }
+  .icar__item { --step: 116px; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 24px; }
+  .icar__item .pl-ic { width: 56px; height: 56px; }
+  .icar__title { font-size: 21px; }
+  .icar__cap { min-height: 196px; }
+}
+
+/* Pasos */
+.pl-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.pl-step { position: relative; }
+.pl-step__n { width: 44px; height: 44px; border-radius: 50%; background: var(--gradiente); color: var(--blanco); font-weight: 800; font-size: 19px; display: inline-flex; align-items: center; justify-content: center; }
+.pl-last { padding-top: 0; }
+
+/* Vista de revisión: con ?revisar en la dirección se marcan las ideas sugeridas */
+.revisar [data-sug] { box-shadow: inset 0 0 0 2px #f0a000; position: relative; }
+.revisar [data-sug]::before { content: "SUGERIDO"; position: absolute; top: 14px; right: 14px; font-size: 11px; font-weight: 800; letter-spacing: .06em; background: #fff3e0; color: #7a3a04; padding: 3px 9px; border-radius: 999px; }

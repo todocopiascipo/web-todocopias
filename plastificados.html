@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plastificados en Cipolletti | TODOCOPIAS</title>
-<meta name="description" content="Plastificado de documentos, credenciales y carteles. TODOCOPIAS, Cipolletti.">
+<meta name="description" content="Plastificado de documentos, carnets, carteles, señalética, QR, carteles de alias, cartas y menús. TODOCOPIAS, Cipolletti.">
 <meta name="theme-color" content="#174e97">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="TODOCOPIAS">
 <meta property="og:title" content="Plastificados en Cipolletti | TODOCOPIAS">
-<meta property="og:description" content="Plastificado de documentos, credenciales y carteles. TODOCOPIAS, Cipolletti.">
+<meta property="og:description" content="Plastificado de documentos, carnets, carteles, señalética, QR, carteles de alias, cartas y menús. TODOCOPIAS, Cipolletti.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="css/styles.css?v=9">
+<link rel="stylesheet" href="css/plastificados.css?v=1">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -36,6 +37,74 @@
 </header>
 
 <main id="contenido">
+<svg class="pl-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="ic-doc" viewBox="0 0 64 64">
+    <rect x="7" y="15" width="50" height="35" rx="5"/>
+    <rect x="13" y="22" width="15" height="19" rx="2" style="fill:var(--ac)"/>
+    <circle cx="20.5" cy="29" r="3.5"/>
+    <path d="M15 41c1-4 3-6 5.5-6s4.5 2 5.5 6"/>
+    <path d="M34 26h17M34 32h17M34 38h11"/>
+    <path d="M44 15l13 13" style="stroke:var(--ac)"/>
+  </symbol>
+  <symbol id="ic-cartel" viewBox="0 0 64 64">
+    <path d="M32 35v22M24 57h16"/>
+    <rect x="8" y="8" width="48" height="27" rx="4" style="fill:var(--ac)"/>
+    <path d="M18 21.5h24M35 14.5l7 7-7 7"/>
+  </symbol>
+  <symbol id="ic-qr" viewBox="0 0 64 64">
+    <rect x="9" y="9" width="18" height="18" rx="3"/>
+    <rect x="37" y="9" width="18" height="18" rx="3"/>
+    <rect x="9" y="37" width="18" height="18" rx="3"/>
+    <rect x="15" y="15" width="6" height="6" rx="1" style="fill:var(--ac)"/>
+    <rect x="43" y="15" width="6" height="6" rx="1" style="fill:var(--ac)"/>
+    <rect x="15" y="43" width="6" height="6" rx="1" style="fill:var(--ac)"/>
+    <path d="M37 37h6v6M49 37h6M37 49v6h6M49 49h6v6M43 43h6v6"/>
+  </symbol>
+  <symbol id="ic-alias" viewBox="0 0 64 64">
+    <rect x="7" y="14" width="50" height="36" rx="6"/>
+    <circle cx="22" cy="32" r="9" style="fill:var(--ac)"/>
+    <path d="M25 28.5c-.6-1.4-1.8-2-3-2-1.9 0-3.2 1-3.2 2.6 0 3.4 6.4 2 6.4 5.6 0 1.6-1.4 2.7-3.2 2.7-1.4 0-2.7-.7-3.3-2.1M22 24.5v2M22 37.4v2"/>
+    <path d="M37 27h14M37 33h14M37 39h9"/>
+  </symbol>
+  <symbol id="ic-menu" viewBox="0 0 64 64">
+    <rect x="13" y="7" width="38" height="50" rx="4" style="fill:var(--ac)"/>
+    <path d="M24 18v8a4 4 0 0 0 8 0v-8M28 18v28"/>
+    <path d="M41 18c-3.5 3-4 11 0 13v15"/>
+  </symbol>
+  <symbol id="ic-precios" viewBox="0 0 64 64">
+    <rect x="8" y="8" width="38" height="46" rx="4"/>
+    <path d="M15 19h14M35 19h4M15 27h14M35 27h4M15 35h10"/>
+    <circle cx="45" cy="44" r="12" style="fill:var(--ac)"/>
+    <path d="M45 37v7l5 3"/>
+  </symbol>
+  <symbol id="ic-foto" viewBox="0 0 64 64">
+    <rect x="7" y="13" width="50" height="38" rx="4"/>
+    <circle cx="21" cy="25" r="5" style="fill:var(--ac)"/>
+    <path d="M7 45l15-13 10 8 8-6 17 13"/>
+  </symbol>
+  <symbol id="ic-lamina" viewBox="0 0 64 64">
+    <rect x="7" y="8" width="50" height="36" rx="3"/>
+    <path d="M14 36l6-18 6 18M16.5 30h7"/>
+    <circle cx="42" cy="26" r="9" style="fill:var(--ac)"/>
+    <path d="M38 28c1.2 2 2.4 3 4 3s2.8-1 4-3M39 23h.01M45 23h.01"/>
+    <path d="M20 44l-5 13M44 44l5 13"/>
+  </symbol>
+  <symbol id="ic-planner" viewBox="0 0 64 64">
+    <rect x="6" y="12" width="42" height="42" rx="4"/>
+    <path d="M16 7v9M38 7v9M6 23h42M15 32h6M24 32h6M33 32h6M15 41h6M24 41h6"/>
+    <path d="M37 58l-5 1.5 1.5-5L52 36l3.5 3.5z" style="fill:var(--ac)"/>
+  </symbol>
+  <symbol id="ic-senalador" viewBox="0 0 64 64">
+    <path d="M21 6h22v52l-11-9-11 9z" style="fill:var(--ac)"/>
+    <path d="M32 18l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>
+  </symbol>
+  <symbol id="ic-libreta" viewBox="0 0 64 64">
+    <rect x="15" y="7" width="38" height="50" rx="4" style="fill:var(--ac)"/>
+    <path d="M10 15h9M10 25h9M10 35h9M10 45h9"/>
+    <rect x="25" y="17" width="20" height="9" rx="2" style="fill:#fff"/>
+  </symbol>
+</svg>
+
 
   <!-- HERO -->
   <section class="hero--band">
@@ -43,9 +112,10 @@
       <div class="hero__text reveal">
         <span class="tag tag--white">PROTECCIÓN</span>
         <h1 class="h1">Plastificados</h1>
-        <p class="lead">Protegé documentos, credenciales y carteles.</p>
+        <p class="lead">Documentos, carteles, menús, QR y mucho más. Lo plastificamos para que dure, se limpie fácil y no se arrugue.</p>
         <div class="btns">
           <a class="btn btn--wa btn--lg" href="https://wa.me/5492995973790?text=Hola%2C%20quiero%20consultar%20por%20plastificados"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M11.42 9.49c-.19-.09-1.1-.54-1.27-.61s-.29-.09-.42.1-.48.6-.59.73-.21.14-.4 0a5.13 5.13 0 0 1-1.49-.92 5.25 5.25 0 0 1-1-1.29c-.11-.18 0-.28.08-.38s.18-.21.28-.32a1.39 1.39 0 0 0 .18-.31.38.38 0 0 0 0-.33c0-.09-.42-1-.58-1.37s-.3-.32-.41-.32h-.4a.72.72 0 0 0-.5.23 2.1 2.1 0 0 0-.65 1.55A3.59 3.59 0 0 0 5 8.2 8.32 8.32 0 0 0 8.19 11c.44.19.78.3 1.05.39a2.53 2.53 0 0 0 1.17.07 1.93 1.93 0 0 0 1.26-.88 1.67 1.67 0 0 0 .11-.88c-.05-.07-.17-.12-.36-.21z"/><path d="M13.29 2.68A7.36 7.36 0 0 0 8 .5a7.44 7.44 0 0 0-6.41 11.15l-1 3.85 3.94-1a7.4 7.4 0 0 0 3.55.9H8a7.44 7.44 0 0 0 5.29-12.72zM8 14.12a6.12 6.12 0 0 1-3.15-.87l-.22-.13-2.34.61.62-2.28-.14-.23a6.18 6.18 0 0 1 9.6-7.65 6.12 6.12 0 0 1 1.81 4.37A6.19 6.19 0 0 1 8 14.12z"/></svg>Consultar por plastificados</a>
+          <a class="btn btn--white btn--lg" href="#t-ideas">Ver ideas</a>
         </div>
       </div>
       <div class="hero__media">
@@ -64,15 +134,155 @@
     </div>
   </section>
 
-  <!-- CONSULTA -->
-  <section class="wrap section">
+  <!-- QUÉ SE PUEDE PLASTIFICAR: carrusel de íconos (se arma solo con las tarjetas de abajo) -->
+  <section class="section section--alt pl-ideas" aria-labelledby="t-ideas">
+    <div class="wrap stack">
+      <div class="head pl-center">
+        <h2 class="h2" id="t-ideas">¿Qué se puede plastificar?</h2>
+        <p class="sub">Casi todo lo que sea de papel. Estas son algunas ideas.</p>
+      </div>
+      <div class="icar" id="icar" role="region" aria-roledescription="carrusel" aria-label="Ideas para plastificar" hidden>
+        <div class="icar__stage" aria-hidden="true"></div>
+        <div class="icar__cap" aria-live="off">
+          <h3 class="h3 icar__title"></h3>
+          <p class="icar__text"></p>
+          <div class="btns icar__btns">
+            <a class="btn btn--wa icar__wa" href="https://wa.me/5492995973790"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M11.42 9.49c-.19-.09-1.1-.54-1.27-.61s-.29-.09-.42.1-.48.6-.59.73-.21.14-.4 0a5.13 5.13 0 0 1-1.49-.92 5.25 5.25 0 0 1-1-1.29c-.11-.18 0-.28.08-.38s.18-.21.28-.32a1.39 1.39 0 0 0 .18-.31.38.38 0 0 0 0-.33c0-.09-.42-1-.58-1.37s-.3-.32-.41-.32h-.4a.72.72 0 0 0-.5.23 2.1 2.1 0 0 0-.65 1.55A3.59 3.59 0 0 0 5 8.2 8.32 8.32 0 0 0 8.19 11c.44.19.78.3 1.05.39a2.53 2.53 0 0 0 1.17.07 1.93 1.93 0 0 0 1.26-.88 1.67 1.67 0 0 0 .11-.88c-.05-.07-.17-.12-.36-.21z"/><path d="M13.29 2.68A7.36 7.36 0 0 0 8 .5a7.44 7.44 0 0 0-6.41 11.15l-1 3.85 3.94-1a7.4 7.4 0 0 0 3.55.9H8a7.44 7.44 0 0 0 5.29-12.72zM8 14.12a6.12 6.12 0 0 1-3.15-.87l-.22-.13-2.34.61.62-2.28-.14-.23a6.18 6.18 0 0 1 9.6-7.65 6.12 6.12 0 0 1 1.81 4.37A6.19 6.19 0 0 1 8 14.12z"/></svg><span>Consultar</span></a>
+          </div>
+        </div>
+        <div class="icar__ctrl">
+          <button type="button" class="icar__btn" data-icar-prev aria-label="Idea anterior"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="icar__btn" data-icar-play aria-label="Pausar el carrusel"><svg class="i-pause" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+          <button type="button" class="icar__btn" data-icar-next aria-label="Idea siguiente"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODO LO QUE PLASTIFICAMOS
+       Cada tarjeta es también una idea del carrusel de arriba: si borrás una tarjeta, desaparece de los dos lados.
+       data-ac = color del ícono cuando está en el centro. data-wa = qué dice el mensaje de WhatsApp.
+       Las marcadas con "SUGERIDO" son ideas para revisar: si no van, se borra la tarjeta entera. -->
+  <section class="wrap section stack" aria-labelledby="t-todo">
+    <div class="head">
+      <h2 class="h2" id="t-todo">Todo lo que plastificamos</h2>
+      <p class="sub">Para la casa, la escuela y tu negocio.</p>
+    </div>
+    <div class="grid pl-grid">
+
+      <article class="card card--border pl-card" data-ac="#ffc83d" style="--ac:#ffc83d" data-wa="documentos o carnets">
+        <svg class="pl-ic" aria-hidden="true"><use href="#ic-doc"/></svg>
+        <h3 class="h3">Documentos y carnets</h3>
+        <p class="card__text">Carnets, credenciales, la tarjeta del seguro del auto, certificados y todo papel que tenga que aguantar en la billetera o en la carpeta.</p>
+      </article>
+
+      <article class="card card--border pl-card" data-ac="#2fbf71" style="--ac:#2fbf71" data-wa="carteles o señalética">
+        <svg class="pl-ic" aria-hidden="true"><use href="#ic-cartel"/></svg>
+        <h3 class="h3">Cartelería y señalética</h3>
+        <p class="card__text">Salida, baño, prohibido fumar y avisos para tu local o tu edificio. Se limpian con un trapo y no se manchan.</p>
+        <a class="link-cta" href="senaletica.html">Ver carteles listos para imprimir →</a>
+      </article>
+
+      <article class="card card--border pl-card" data-ac="#4fb3ff" style="--ac:#4fb3ff" data-wa="carteles con QR">
+        <svg class="pl-ic" aria-hidden="true"><use href="#ic-qr"/></svg>
+        <h3 class="h3">Carteles con QR</h3>
+        <p class="card__text">Para la carta, el wifi, las reseñas de Google o el Instagram de tu negocio, en la mesa o en el mostrador.</p>
+        <a class="link-cta" href="carteles-nfc-qr.html">Ver carteles NFC y QR →</a>
+      </article>
+
+      <article class="card card--border pl-card" data-ac="#ffc83d" style="--ac:#ffc83d" data-wa="carteles de alias">
+        <svg class="pl-ic" aria-hidden="true"><use href="#ic-alias"/></svg>
+        <h3 class="h3">Carteles de alias</h3>
+        <p class="card__text">Tu alias o CVU a la vista en la caja, para que te paguen por transferencia sin tener que dictarlo.</p>
+      </article>
+
+      <article class="card card--border pl-card" data-ac="#ff8a65" style="--ac:#ff8a65" data-wa="cartas o menús">
+        <svg class="pl-ic" aria-hidden="true"><use href="#ic-menu"/></svg>
+        <h3 class="h3">Cartas y menús</h3>
+        <p class="card__text">Cartas de restaurante, menú del día y listas de tragos que aguantan el uso de todos los días y se limpian fácil.</p>
+      </article>
+
+      <!-- SUGERIDO -->
+      <article class="card card--border pl-card" data-sug data-ac="#9b8cff" style="--ac:#9b8cff" data-wa="listas de precios u horarios">
+        <svg class="pl-ic" aria-hidden="true"><use href="#ic-precios"/></svg>
+        <h3 class="h3">Listas de precios y horarios</h3>
+        <p class="card__text">Precios del mostrador, horarios de atención y avisos para la vidriera o la puerta.</p>
+      </article>
+
+      <!-- SUGERIDO -->
+      <article class="card card--border pl-card" data-sug data-ac="#4fb3ff" style="--ac:#4fb3ff" data-wa="fotos">
+        <svg class="pl-ic" aria-hidden="true"><use href="#ic-foto"/></svg>
+        <h3 class="h3">Fotos y recuerdos</h3>
+        <p class="card__text">Fotos, dibujos de los chicos y recuerdos que querés guardar sin que se arruguen ni se manchen.</p>
+      </article>
+
+      <!-- SUGERIDO -->
+      <article class="card card--border pl-card" data-sug data-ac="#2fbf71" style="--ac:#2fbf71" data-wa="láminas o pictogramas">
+        <svg class="pl-ic" aria-hidden="true"><use href="#ic-lamina"/></svg>
+        <h3 class="h3">Láminas y pictogramas</h3>
+        <p class="card__text">Abecedarios, mapas, tablas y rutinas con pictogramas para el aula, el consultorio o la casa.</p>
+      </article>
+
+      <!-- SUGERIDO: confirmar que en su plastificado se escribe y se borra con fibra de pizarra -->
+      <article class="card card--border pl-card" data-sug data-ac="#ff6fa5" style="--ac:#ff6fa5" data-wa="planificadores para escribir y borrar">
+        <svg class="pl-ic" aria-hidden="true"><use href="#ic-planner"/></svg>
+        <h3 class="h3">Planificadores para escribir y borrar</h3>
+        <p class="card__text">Calendarios, listas de tareas y planillas que se completan con fibra de pizarra y se borran para volver a usar.</p>
+      </article>
+
+      <!-- SUGERIDO -->
+      <article class="card card--border pl-card" data-sug data-ac="#ffc83d" style="--ac:#ffc83d" data-wa="señaladores">
+        <svg class="pl-ic" aria-hidden="true"><use href="#ic-senalador"/></svg>
+        <h3 class="h3">Señaladores</h3>
+        <p class="card__text">Para tus libros, para regalar en un evento o con la marca de tu negocio.</p>
+      </article>
+
+      <!-- SUGERIDO (ya está en la página de agendas) -->
+      <article class="card card--border pl-card" data-sug data-ac="#4fb3ff" style="--ac:#4fb3ff" data-wa="libretas plastificadas">
+        <svg class="pl-ic" aria-hidden="true"><use href="#ic-libreta"/></svg>
+        <h3 class="h3">Libretas plastificadas</h3>
+        <p class="card__text">Libretas con tapa plastificada full color y anillado plástico, con tu diseño o con una imagen.</p>
+        <a class="link-cta" href="agendas.html">Ver agendas y libretas →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CÓMO PEDIRLO -->
+  <section class="section section--alt" aria-labelledby="t-pasos">
+    <div class="wrap stack">
+      <h2 class="h2" id="t-pasos">Cómo pedirlo</h2>
+      <ol class="pl-steps">
+        <li class="card pl-step"><span class="pl-step__n" aria-hidden="true">1</span><h3 class="h3">Traelo o mandalo</h3><p class="card__text">Traé el original al local o mandanos el archivo por WhatsApp y te lo imprimimos.</p></li>
+        <li class="card pl-step"><span class="pl-step__n" aria-hidden="true">2</span><h3 class="h3">Te pasamos el precio</h3><p class="card__text">Te decimos cuánto sale y cuándo está listo.</p></li>
+        <li class="card pl-step"><span class="pl-step__n" aria-hidden="true">3</span><h3 class="h3">Lo retirás</h3><p class="card__text">En Gral. Fernández Oro 900, esquina con Brentana, de lunes a viernes de 9 a 13 y de 17 a 20.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS -->
+  <section class="wrap section stack" id="preguntas" aria-labelledby="t-preguntas">
+    <h2 class="h2" id="t-preguntas">Preguntas frecuentes</h2>
+    <div class="faq pl-faq">
+      <details><summary>¿Cuánto sale?</summary><p><span class="pend">a completar</span></p></details>
+      <details><summary>¿Hasta qué tamaño se puede plastificar?</summary><p><span class="pend">a completar</span></p></details>
+      <details><summary>¿Queda brillante o mate?</summary><p><span class="pend">a completar</span></p></details>
+      <details><summary>¿Qué espesor tiene?</summary><p><span class="pend">a completar</span></p></details>
+      <details><summary>¿Cuánto tarda?</summary><p><span class="pend">a completar</span></p></details>
+      <details><summary>¿Me lo imprimen ustedes?</summary><p>Sí. Mandanos el archivo por WhatsApp y te lo imprimimos y plastificamos. Mirá <a href="impresiones.html#t-archivos">qué archivos mandar</a>.</p></details>
+      <details><summary>¿Se puede despegar después?</summary><p>No. El plastificado queda pegado al papel. Si es un documento que quizás tengas que presentar sin plastificar, pensalo antes o plastificá una copia.</p></details>
+    </div>
+  </section>
+
+  <!-- NEGOCIOS -->
+  <section class="wrap section pl-last" aria-labelledby="t-negocio">
     <div class="panel panel--line">
       <div class="panel__main">
-        <h2 class="h2">Consultá por WhatsApp</h2>
-        <p class="sub">Te respondemos con disponibilidad y precio.</p>
+        <h2 class="h2" id="t-negocio">¿Tenés un negocio?</h2>
+        <p class="sub">Cartas, QR, alias y carteles para tu local. Escribinos y te pasamos precio por cantidad.</p>
         <a class="link-cta" href="index.html#productos">← Ver todos los productos</a>
       </div>
-      <a class="btn btn--wa btn--lg" href="https://wa.me/5492995973790?text=Hola%2C%20quiero%20consultar%20por%20plastificados"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M11.42 9.49c-.19-.09-1.1-.54-1.27-.61s-.29-.09-.42.1-.48.6-.59.73-.21.14-.4 0a5.13 5.13 0 0 1-1.49-.92 5.25 5.25 0 0 1-1-1.29c-.11-.18 0-.28.08-.38s.18-.21.28-.32a1.39 1.39 0 0 0 .18-.31.38.38 0 0 0 0-.33c0-.09-.42-1-.58-1.37s-.3-.32-.41-.32h-.4a.72.72 0 0 0-.5.23 2.1 2.1 0 0 0-.65 1.55A3.59 3.59 0 0 0 5 8.2 8.32 8.32 0 0 0 8.19 11c.44.19.78.3 1.05.39a2.53 2.53 0 0 0 1.17.07 1.93 1.93 0 0 0 1.26-.88 1.67 1.67 0 0 0 .11-.88c-.05-.07-.17-.12-.36-.21z"/><path d="M13.29 2.68A7.36 7.36 0 0 0 8 .5a7.44 7.44 0 0 0-6.41 11.15l-1 3.85 3.94-1a7.4 7.4 0 0 0 3.55.9H8a7.44 7.44 0 0 0 5.29-12.72zM8 14.12a6.12 6.12 0 0 1-3.15-.87l-.22-.13-2.34.61.62-2.28-.14-.23a6.18 6.18 0 0 1 9.6-7.65 6.12 6.12 0 0 1 1.81 4.37A6.19 6.19 0 0 1 8 14.12z"/></svg>Escribinos por WhatsApp</a>
+      <a class="btn btn--wa btn--lg" href="https://wa.me/5492995973790?text=Hola%2C%20quiero%20consultar%20por%20plastificados%20para%20mi%20negocio"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M11.42 9.49c-.19-.09-1.1-.54-1.27-.61s-.29-.09-.42.1-.48.6-.59.73-.21.14-.4 0a5.13 5.13 0 0 1-1.49-.92 5.25 5.25 0 0 1-1-1.29c-.11-.18 0-.28.08-.38s.18-.21.28-.32a1.39 1.39 0 0 0 .18-.31.38.38 0 0 0 0-.33c0-.09-.42-1-.58-1.37s-.3-.32-.41-.32h-.4a.72.72 0 0 0-.5.23 2.1 2.1 0 0 0-.65 1.55A3.59 3.59 0 0 0 5 8.2 8.32 8.32 0 0 0 8.19 11c.44.19.78.3 1.05.39a2.53 2.53 0 0 0 1.17.07 1.93 1.93 0 0 0 1.26-.88 1.67 1.67 0 0 0 .11-.88c-.05-.07-.17-.12-.36-.21z"/><path d="M13.29 2.68A7.36 7.36 0 0 0 8 .5a7.44 7.44 0 0 0-6.41 11.15l-1 3.85 3.94-1a7.4 7.4 0 0 0 3.55.9H8a7.44 7.44 0 0 0 5.29-12.72zM8 14.12a6.12 6.12 0 0 1-3.15-.87l-.22-.13-2.34.61.62-2.28-.14-.23a6.18 6.18 0 0 1 9.6-7.65 6.12 6.12 0 0 1 1.81 4.37A6.19 6.19 0 0 1 8 14.12z"/></svg><span>Consultar por WhatsApp</span></a>
     </div>
   </section>
 
@@ -100,5 +310,6 @@
 <a class="wa-float" href="https://wa.me/5492995973790?text=Hola%2C%20quiero%20hacer%20una%20consulta" aria-label="Escribinos por WhatsApp"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M11.42 9.49c-.19-.09-1.1-.54-1.27-.61s-.29-.09-.42.1-.48.6-.59.73-.21.14-.4 0a5.13 5.13 0 0 1-1.49-.92 5.25 5.25 0 0 1-1-1.29c-.11-.18 0-.28.08-.38s.18-.21.28-.32a1.39 1.39 0 0 0 .18-.31.38.38 0 0 0 0-.33c0-.09-.42-1-.58-1.37s-.3-.32-.41-.32h-.4a.72.72 0 0 0-.5.23 2.1 2.1 0 0 0-.65 1.55A3.59 3.59 0 0 0 5 8.2 8.32 8.32 0 0 0 8.19 11c.44.19.78.3 1.05.39a2.53 2.53 0 0 0 1.17.07 1.93 1.93 0 0 0 1.26-.88 1.67 1.67 0 0 0 .11-.88c-.05-.07-.17-.12-.36-.21z"/><path d="M13.29 2.68A7.36 7.36 0 0 0 8 .5a7.44 7.44 0 0 0-6.41 11.15l-1 3.85 3.94-1a7.4 7.4 0 0 0 3.55.9H8a7.44 7.44 0 0 0 5.29-12.72zM8 14.12a6.12 6.12 0 0 1-3.15-.87l-.22-.13-2.34.61.62-2.28-.14-.23a6.18 6.18 0 0 1 9.6-7.65 6.12 6.12 0 0 1 1.81 4.37A6.19 6.19 0 0 1 8 14.12z"/></svg></a>
 
 <script src="js/main.js?v=9" defer></script>
+<script src="js/plastificados.js?v=1" defer></script>
 </body>
 </html>
