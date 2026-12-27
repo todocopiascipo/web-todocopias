@@ -35,7 +35,9 @@
 .choice:hover input:not(:checked) + span { border-color: var(--azul-principal); }
 
 /* Interiores con dibujo de la hoja */
-.pages { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+/* Interior: 4 por fila, así las hojas (lisas a bullet) van arriba y las agendas abajo. En celular, de a 2. */
+.pages { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 560px) { .pages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .page-choice { position: relative; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: flex-start; text-align: center; }
 .pages { align-items: start; }
 .page-choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; z-index: 1; }
