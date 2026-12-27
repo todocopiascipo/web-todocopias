@@ -53,6 +53,3 @@
 .pl-step__n { width: 44px; height: 44px; border-radius: 50%; background: var(--gradiente); color: var(--blanco); font-weight: 800; font-size: 19px; display: inline-flex; align-items: center; justify-content: center; }
 .pl-last { padding-top: 0; }
 
-/* Vista de revisión: con ?revisar en la dirección se marcan las ideas sugeridas */
-.revisar [data-sug] { box-shadow: inset 0 0 0 2px #f0a000; position: relative; }
-.revisar [data-sug]::before { content: "SUGERIDO"; position: absolute; top: 14px; right: 14px; font-size: 11px; font-weight: 800; letter-spacing: .06em; background: #fff3e0; color: #7a3a04; padding: 3px 9px; border-radius: 999px; }

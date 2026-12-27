@@ -1,8 +1,6 @@
 /* TODOCOPIAS — carrusel de íconos de plastificados.
    Se arma solo con las tarjetas .pl-card de la página: cada tarjeta es una idea. */
 (function () {
-  if (/[?&]revisar\b/.test(location.search)) document.documentElement.classList.add('revisar');
-
   var car = document.getElementById('icar');
   var cards = document.querySelectorAll('.pl-card');
   if (!car || cards.length < 3) return;
