@@ -51,7 +51,8 @@
     txt.textContent = c.querySelector('.card__text').textContent;
     var queEs = c.getAttribute('data-wa') || tit.textContent.toLowerCase();
     wa.href = 'https://wa.me/5492995973790?text=' + encodeURIComponent('Hola, quiero consultar por plastificar ' + queEs);
-    waTxt.textContent = 'Consultar por ' + tit.textContent.toLowerCase();
+    var t = tit.textContent;
+    waTxt.textContent = 'Consultar por ' + t.charAt(0).toLowerCase() + t.slice(1);
     if (!primera) { cap.classList.remove('is-new'); void cap.offsetWidth; cap.classList.add('is-new'); }
   }
 
