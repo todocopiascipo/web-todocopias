@@ -1,0 +1,17 @@
+/* Qué archivos mandar (impresiones.html). Usa los colores de styles.css. */
+.qa-pasos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.qa-paso{background:var(--blanco);border:1px solid var(--gris-borde);border-radius:18px;padding:18px 18px 14px;margin:0}
+.qa-paso figcaption{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-weight:700;font-size:17px}
+.qa-num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,#3f9be6,#2c2a69)}
+.qa-paso svg{display:block;width:100%;height:auto}
+.qa-nota{margin:8px 0 0;font-size:13.5px;color:var(--gris-texto)}
+.qa-anillo{transform-box:fill-box;transform-origin:center;animation:qa-pulso 1.6s ease-out infinite}
+@keyframes qa-pulso{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+/* paso 1: alterna + (iPhone) y clip (Android), un cambio por cada pulso */
+.qa-ios{animation:qa-uno 3.2s infinite}
+.qa-and{opacity:0;animation:qa-dos 3.2s infinite}
+@keyframes qa-uno{0%,47%{opacity:1}50%,97%{opacity:0}100%{opacity:1}}
+@keyframes qa-dos{0%,47%{opacity:0}50%,97%{opacity:1}100%{opacity:0}}
+.qa-solo-quieto{display:none}
+@media (prefers-reduced-motion:reduce){.qa-anillo{animation:none;opacity:.5}.qa-ios{animation:none;opacity:1}.qa-and{animation:none;opacity:0}.qa-solo-quieto{display:block}}
+@media (max-width:720px){.qa-pasos{grid-template-columns:1fr}}
