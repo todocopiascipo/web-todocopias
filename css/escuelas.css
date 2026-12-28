@@ -1,0 +1,102 @@
+/* TODOCOPIAS — sección Escuelas (escuelas.html y escuela.html) */
+.es-last { padding-top: 0; }
+.es-hero-list { padding-bottom: 56px; }
+
+/* Cartel de "Ejemplo" */
+.es-badge { align-self: flex-start; display: inline-block; padding: 5px 12px; border-radius: var(--radius-pill); background: #fff3e0; color: #7a3a04; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.es-badge--white { background: #ffd98a; color: #3d2400; }
+
+/* Logo o monograma cuando falta el logo */
+.es-mono { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: inherit; background: var(--gradiente); color: var(--blanco); font-weight: 800; letter-spacing: .02em; }
+
+/* Pasos */
+.es-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.es-step__n { width: 44px; height: 44px; border-radius: 50%; background: var(--gradiente); color: var(--blanco); font-weight: 800; font-size: 19px; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Tarjetas de escuelas */
+.es-schools { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.es-school { flex-direction: row; align-items: center; gap: 18px; }
+.es-school__logo { flex-shrink: 0; width: 84px; height: 84px; border-radius: 20px; overflow: hidden; background: var(--blanco); border: 1px solid var(--gris-borde); display: flex; align-items: center; justify-content: center; }
+.es-school__img { width: 100%; height: 100%; object-fit: contain; }
+.es-school__logo .es-mono { font-size: 28px; }
+.es-school__txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.es-school .link-cta { min-height: 32px; }
+
+/* Encabezado de una escuela */
+.es-hero { display: flex; align-items: center; gap: 28px; padding-top: 48px; padding-bottom: 48px; }
+.es-hero__logo { flex-shrink: 0; width: 132px; height: 132px; border-radius: 28px; overflow: hidden; background: var(--blanco); display: flex; align-items: center; justify-content: center; padding: 10px; }
+.es-hero__logo .es-mono { font-size: 44px; border-radius: 20px; }
+.es-hero__img { width: 100%; height: 100%; object-fit: contain; }
+.es-hero__txt { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+@media (max-width: 640px) {
+  .es-hero { flex-direction: column; align-items: flex-start; gap: 18px; padding-top: 28px; padding-bottom: 32px; }
+  .es-hero__logo { width: 92px; height: 92px; border-radius: 22px; padding: 6px; }
+  .es-hero__logo .es-mono { font-size: 32px; border-radius: 16px; }
+}
+
+/* Índice de niveles */
+.es-cuad { gap: 24px; padding-top: 32px; }
+.es-volver { align-self: flex-start; min-height: 32px; }
+.es-idx { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px 4px; }
+.es-idx::-webkit-scrollbar { display: none; }
+.es-idx[hidden] { display: none; }
+.es-chip { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: var(--radius-pill); border: 1.5px solid var(--azul-principal); color: var(--azul-principal); font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.es-chip:hover { background: var(--azul-principal); color: var(--blanco); }
+
+/* Niveles y grados */
+.es-lista { display: flex; flex-direction: column; gap: 48px; }
+.es-nivel { display: flex; flex-direction: column; gap: 16px; }
+.es-grado { font-size: 18px; font-weight: 800; color: var(--azul-profundo); margin-top: 8px; padding-bottom: 6px; border-bottom: 2px solid var(--gris-borde); }
+.es-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+@media (max-width: 560px) { .es-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+
+/* Tarjeta de cuadernillo */
+.es-cu { display: flex; flex-direction: column; border: 1px solid var(--gris-borde); border-radius: 18px; overflow: hidden; background: var(--blanco); transition: box-shadow .15s; }
+.es-cu.is-on { box-shadow: inset 0 0 0 2px var(--azul-principal); }
+.es-cu__cover { aspect-ratio: 210 / 297; background: var(--gris-fondo); display: flex; align-items: center; justify-content: center; padding: 14px; border-bottom: 1px solid var(--gris-borde); }
+.es-cu__cover img { width: 100%; height: 100%; object-fit: contain; box-shadow: 0 4px 12px rgba(9, 20, 60, .15); background: var(--blanco); }
+/* Tapa dibujada cuando no hay portada */
+.es-tapa { width: 100%; height: 100%; border-radius: 4px; background: var(--gradiente); color: var(--blanco); display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 14px; box-shadow: 0 4px 12px rgba(9, 20, 60, .15); }
+.es-tapa b { font-size: clamp(12px, 3.3vw, 17px); line-height: 1.2; overflow-wrap: break-word; }
+.es-tapa span { font-size: 13px; font-weight: 600; opacity: .85; }
+.es-cu__body { padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; }
+.es-cu__name { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.es-cu__meta { font-size: 14px; color: var(--gris-texto); }
+.es-cu__price { font-size: 20px; font-weight: 800; color: var(--azul-principal); margin-top: auto; padding-top: 6px; }
+
+/* Cantidad */
+.es-qty { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; border: 1.5px solid var(--azul-principal); border-radius: var(--radius-pill); padding: 3px; }
+.es-qty__btn { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--azul-principal); color: var(--blanco); font: inherit; font-size: 22px; font-weight: 700; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.es-qty__btn:hover { background: #1a55a0; }
+.es-qty__btn:disabled { background: var(--gris-borde); color: #8a8a8a; cursor: default; }
+.es-qty__n { min-width: 2ch; text-align: center; font-size: 17px; font-weight: 800; }
+.es-qty--sm { margin-top: 0; padding: 2px; gap: 4px; }
+.es-qty--sm .es-qty__btn { width: 34px; height: 34px; font-size: 19px; }
+
+/* Pedido */
+.es-pedido { max-width: 640px; margin: 0 auto; padding: 32px; gap: 16px; }
+.es-resumen { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.es-linea { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "txt sub" "qty qty"; gap: 8px 12px; padding: 14px 0; border-bottom: 1px solid var(--gris-borde); }
+.es-linea__txt { grid-area: txt; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.es-linea__txt span { font-size: 14px; color: var(--gris-texto); }
+.es-linea .es-qty { grid-area: qty; justify-self: start; }
+.es-linea__sub { grid-area: sub; font-weight: 800; white-space: nowrap; }
+.es-vacio { padding: 14px 0; color: var(--gris-texto); border-bottom: 1px solid var(--gris-borde); }
+.es-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 18px; font-weight: 700; }
+.es-total b { font-size: 26px; color: var(--azul-principal); }
+.es-vaciar { align-self: flex-start; background: none; border: 0; padding: 6px 0; font: inherit; font-size: 14px; font-weight: 700; color: var(--gris-texto); text-decoration: underline; cursor: pointer; }
+.es-label { font-weight: 700; margin-top: 8px; }
+.es-input { font: inherit; font-size: 17px; min-height: 52px; padding: 0 16px; border: 1.5px solid #b9c2d3; border-radius: 14px; width: 100%; }
+.es-input:focus { outline: 2px solid var(--azul-principal); outline-offset: 1px; border-color: var(--azul-principal); }
+.es-aviso { color: #b3261e; font-weight: 700; font-size: 15px; min-height: 1em; }
+.es-aviso:empty { display: none; }
+.es-enviar { width: 100%; font-family: inherit; cursor: pointer; }
+.es-nota { font-size: 14px; line-height: 1.5; color: var(--gris-texto); }
+@media (max-width: 560px) { .es-pedido { padding: 24px 18px; } }
+
+/* Barra fija del pedido */
+.es-barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; background: var(--gradiente); color: var(--blanco); box-shadow: 0 -6px 20px rgba(9, 20, 60, .2); padding-bottom: env(safe-area-inset-bottom); }
+.es-barra[hidden] { display: none; }
+.es-barra__in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; font-size: 16px; }
+.es-con-barra .wa-float { bottom: 82px; }
+.es-con-barra .footer__in { padding-bottom: 170px; }
