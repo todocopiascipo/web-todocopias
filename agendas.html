@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="css/styles.css?v=9">
-<link rel="stylesheet" href="css/agendas.css?v=15">
+<link rel="stylesheet" href="css/agendas.css?v=16">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -79,10 +79,23 @@
         <span class="model__num">OPCIÓN 1</span>
         <div class="model__art">
           <svg viewBox="0 0 160 120" aria-hidden="true">
-            <rect x="52" y="8" width="73" height="104" rx="4" fill="#c49a6c" stroke="#a87e52" stroke-width="2"/>
-            <rect x="68" y="44" width="44" height="26" rx="3" fill="#fff" opacity=".85"/>
+            <defs>
+              <linearGradient id="fullcolor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8336d"/><stop offset=".5" stop-color="#7b3fe4"/><stop offset="1" stop-color="#1fa2e0"/></linearGradient>
+            </defs>
+            <!-- Atrás: tapa full color -->
+            <g transform="rotate(-10 58 60)">
+              <rect x="22" y="8" width="73" height="104" rx="4" fill="url(#fullcolor)" stroke="#5a2fa8" stroke-width="2"/>
+              <circle cx="52" cy="36" r="13" fill="#ffd23f" opacity=".9"/>
+              <path d="M28 98c14-18 26-22 38-12s20 6 26-4v26H28z" fill="#fff" opacity=".35"/>
+              <g fill="none" stroke="#8a8f99" stroke-width="3" stroke-linecap="round">
+                <path d="M16 16h12M16 26h12M16 36h12M16 46h12M16 56h12M16 66h12M16 76h12M16 86h12M16 96h12M16 106h12"/>
+              </g>
+            </g>
+            <!-- Adelante: tapa kraft -->
+            <rect x="74" y="10" width="73" height="104" rx="4" fill="#c49a6c" stroke="#a87e52" stroke-width="2"/>
+            <rect x="90" y="46" width="44" height="26" rx="3" fill="#fff" opacity=".85"/>
             <g fill="none" stroke="#8a8f99" stroke-width="3" stroke-linecap="round">
-              <path d="M46 16h12M46 26h12M46 36h12M46 46h12M46 56h12M46 66h12M46 76h12M46 86h12M46 96h12M46 106h12"/>
+              <path d="M68 18h12M68 28h12M68 38h12M68 48h12M68 58h12M68 68h12M68 78h12M68 88h12M68 98h12M68 108h12"/>
             </g>
           </svg>
         </div>
@@ -284,6 +297,6 @@
 <a class="wa-float" href="https://wa.me/5492995973790?text=Hola%2C%20quiero%20hacer%20una%20consulta" aria-label="Escribinos por WhatsApp"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M11.42 9.49c-.19-.09-1.1-.54-1.27-.61s-.29-.09-.42.1-.48.6-.59.73-.21.14-.4 0a5.13 5.13 0 0 1-1.49-.92 5.25 5.25 0 0 1-1-1.29c-.11-.18 0-.28.08-.38s.18-.21.28-.32a1.39 1.39 0 0 0 .18-.31.38.38 0 0 0 0-.33c0-.09-.42-1-.58-1.37s-.3-.32-.41-.32h-.4a.72.72 0 0 0-.5.23 2.1 2.1 0 0 0-.65 1.55A3.59 3.59 0 0 0 5 8.2 8.32 8.32 0 0 0 8.19 11c.44.19.78.3 1.05.39a2.53 2.53 0 0 0 1.17.07 1.93 1.93 0 0 0 1.26-.88 1.67 1.67 0 0 0 .11-.88c-.05-.07-.17-.12-.36-.21z"/><path d="M13.29 2.68A7.36 7.36 0 0 0 8 .5a7.44 7.44 0 0 0-6.41 11.15l-1 3.85 3.94-1a7.4 7.4 0 0 0 3.55.9H8a7.44 7.44 0 0 0 5.29-12.72zM8 14.12a6.12 6.12 0 0 1-3.15-.87l-.22-.13-2.34.61.62-2.28-.14-.23a6.18 6.18 0 0 1 9.6-7.65 6.12 6.12 0 0 1 1.81 4.37A6.19 6.19 0 0 1 8 14.12z"/></svg></a>
 
 <script src="js/main.js?v=9" defer></script>
-<script src="js/agendas.js?v=13" defer></script>
+<script src="js/agendas.js?v=14" defer></script>
 </body>
 </html>

@@ -106,8 +106,7 @@
     var papelColor = PAPELES[state.papel].color;
     $('#op-interior').innerHTML = m.interiores[state.tamano].map(function (i) {
       return '<label class="page-choice"><input type="radio" name="interior" value="' + i + '"' + (i === state.interior ? ' checked' : '') + '>' +
-        '<span class="sheet sheet--' + i + '" style="--papel:' + papelColor + '" aria-hidden="true">' + (i === 'semana' ? SEMANA_HTML : i === 'semanav' ? SEMANAV_HTML : '') + '</span><b>' + INTERIORES[i] + '</b>' + (NOTAS[i] ? '<small class="sheet-note">' + NOTAS[i] + '</small>' : '') +
-        (i === 'semana' || i === 'semanav' ? '<small class="sheet-hint">Pasá el mouse para ver la 2.ª página</small>' : '') + '</label>';
+        '<span class="sheet sheet--' + i + '" style="--papel:' + papelColor + '" aria-hidden="true">' + (i === 'semana' ? SEMANA_HTML : i === 'semanav' ? SEMANAV_HTML : '') + '</span><b>' + INTERIORES[i] + '</b>' + (NOTAS[i] ? '<small class="sheet-note">' + NOTAS[i] + '</small>' : '') + '</label>';
     }).join('');
     var ints = m.interiores[state.tamano];
     $('#paso-interior .step__hint').textContent = ints.length > 1 ? '' : 'Este modelo viene con hojas lisas.';
