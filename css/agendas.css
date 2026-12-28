@@ -88,17 +88,17 @@
 .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
 
 /* Interiores de agenda */
-.sheet--semana, .sheet--semanav { position: relative; overflow: hidden; }
-.wk { position: absolute; inset: 6px 8px; display: flex; flex-direction: column; gap: 5px; transition: opacity .25s; }
-.wk--2 { opacity: 0; }
-.page-choice:hover .wk--1, .page-choice:focus-within .wk--1 { opacity: 0; }
-.page-choice:hover .wk--2, .page-choice:focus-within .wk--2 { opacity: 1; }
+/* La 1.ª página se da vuelta como una hoja (gira desde el anillado, a la izquierda) y deja ver la 2.ª.
+   Queda dada vuelta mientras el mouse está encima. */
+.sheet--semana, .sheet--semanav { position: relative; overflow: hidden; perspective: 700px; }
+.wk { position: absolute; inset: 6px 8px; display: flex; flex-direction: column; gap: 5px; }
+.wk--1 { z-index: 1; background-color: var(--papel, #fff); transform-origin: left center; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .7s cubic-bezier(.45, .05, .3, 1); }
+.page-choice:hover .wk--1, .page-choice:focus-within .wk--1 { transform: rotateY(-180deg); }
 @media (hover: none) {
-  .page-choice:has(input:checked) .wk--1 { animation: wk-a 5s infinite; }
-  .page-choice:has(input:checked) .wk--2 { animation: wk-b 5s infinite; }
+  .page-choice:has(input:checked) .wk--1 { animation: wk-flip 5s ease-in-out infinite; }
 }
-@keyframes wk-a { 0%, 45% { opacity: 1; } 50%, 95% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes wk-b { 0%, 45% { opacity: 0; } 50%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes wk-flip { 0%, 35% { transform: none; } 50%, 85% { transform: rotateY(-180deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .wk--1 { transition: none; } }
 .wk__day { flex: 1; display: flex; flex-direction: column; gap: 0; background-image: repeating-linear-gradient(to bottom, transparent 0 6px, #cfd7e4 6px 7px); background-position: 0 12px; background-repeat: no-repeat; background-size: 100% calc(100% - 12px); }
 .wk__day i { align-self: flex-start; min-width: 28%; padding: 0 4px; font-style: normal; font-size: 9px; font-weight: 800; line-height: 11px; color: #fff; background: #174e97; border-radius: 2px; }
 .wk__finde { flex: 1; display: flex; flex-direction: column; gap: 4px; }

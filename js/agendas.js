@@ -142,7 +142,10 @@
   form.addEventListener('change', function (e) {
     var t = e.target;
     if (t.name === 'cantidad') return;
-    if (t.name && t.name in state) { state[t.name] = t.value; render(); }
+    if (!t.name || !(t.name in state)) return;
+    state[t.name] = t.value;
+    // Elegir interior o diseño no cambia las opciones: no se redibuja, así la hoja que tiene el mouse encima no se corta
+    if (t.name === 'interior' || t.name === 'diseno') summary(); else render();
   });
   $('#cantidad').addEventListener('input', function (e) {
     var n = parseInt(e.target.value, 10);
