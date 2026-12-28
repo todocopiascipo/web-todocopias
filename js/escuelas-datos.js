@@ -66,34 +66,34 @@ var TC_ESCUELAS = [
       {
         nivel: 'Primario',
         grados: [
-          { grado: '1.er grado', cuadernillos: [
+          { grado: '1er grado', cuadernillos: [
             { id: 'g1-cuadernillo', nombre: 'Cuadernillo de tareas', paginas: 151, portada: 'img/escuelas/patagonia/g1-cuadernillo.jpg', revisar: 'Nombre leído de la tapa (texto girado); portada aparte, no sumada' },
             { id: 'g1-ingles', nombre: 'Inglés', paginas: 68, portada: 'img/escuelas/patagonia/g1-ingles.jpg', revisar: 'Portada aparte, no sumada' }
           ] },
-          { grado: '2.º grado', cuadernillos: [
+          { grado: '2do grado', cuadernillos: [
             { id: 'g2-cuadernillo', nombre: 'Cuadernillo de Lenguaje', paginas: 250, portada: 'img/escuelas/patagonia/g2-cuadernillo.jpg' },
             { id: 'g2-tareas', nombre: 'Cuadernillo de tareas del hogar', paginas: 123, portada: 'img/escuelas/patagonia/g2-tareas.jpg' },
             { id: 'g2-ingles', nombre: 'Inglés', paginas: 116, portada: 'img/escuelas/patagonia/g2-ingles.jpg', revisar: 'Portada aparte, no sumada' }
           ] },
-          { grado: '3.er grado', cuadernillos: [
+          { grado: '3er grado', cuadernillos: [
             { id: 'g3-abc', nombre: 'Cuadernillo de actividades', paginas: 265, portada: 'img/escuelas/patagonia/g3-abc.jpg', revisar: 'Se usó FINAL IMPRIMIBLE (265); portada color aparte, no sumada' },
             { id: 'g3-ingles', nombre: 'Inglés', paginas: 80, portada: 'img/escuelas/patagonia/g3-ingles.jpg', revisar: 'Portada aparte, no sumada' }
           ] },
-          { grado: '4.º grado', cuadernillos: [
+          { grado: '4to grado', cuadernillos: [
             { id: 'g4-sociales', nombre: 'Ciencias Sociales', paginas: 66, portada: 'img/escuelas/patagonia/g4-sociales.jpg', revisar: 'Portada aparte, no sumada' },
             { id: 'g4-escritura', nombre: 'Caligrafía', paginas: 189, portada: 'img/escuelas/patagonia/g4-escritura.jpg', revisar: 'Hay dos versiones: IMPRIMIR (189, usada) y COMPLETO (186)' },
             { id: 'g4-ingles', nombre: 'Inglés', paginas: 84, portada: 'img/escuelas/patagonia/g4-ingles.jpg', revisar: 'Portada aparte, no sumada' }
           ] },
-          { grado: '5.º grado', cuadernillos: [
+          { grado: '5to grado', cuadernillos: [
             { id: 'g5-sociales', nombre: 'Ciencias Sociales', paginas: 66, portada: 'img/escuelas/patagonia/g5-sociales.jpg' },
             { id: 'g5-escritura', nombre: 'Cuadernillo de Escritura', paginas: 104, portada: 'img/escuelas/patagonia/g5-escritura.jpg' },
             { id: 'g5-ingles', nombre: 'Inglés', paginas: 119, portada: 'img/escuelas/patagonia/g5-ingles.jpg', revisar: 'Portada aparte, no sumada' }
           ] },
-          { grado: '6.º grado', cuadernillos: [
+          { grado: '6to grado', cuadernillos: [
             { id: 'g6-lengua', nombre: 'Prácticas del Lenguaje', paginas: 37, portada: 'img/escuelas/patagonia/g6-lengua.jpg' },
             { id: 'g6-ingles', nombre: 'Inglés', paginas: 120, portada: 'img/escuelas/patagonia/g6-ingles.jpg', revisar: 'Portada aparte, no sumada' }
           ] },
-          { grado: '7.º grado', cuadernillos: [
+          { grado: '7mo grado', cuadernillos: [
             { id: 'g7-escritura', nombre: 'Cuadernillo de Escritura', paginas: 73, portada: 'img/escuelas/patagonia/g7-escritura.jpg', revisar: 'Portada aparte, no sumada' },
             { id: 'g7-ingles', nombre: 'Inglés', paginas: 91, portada: 'img/escuelas/patagonia/g7-ingles.jpg', revisar: 'Portada aparte, no sumada' }
           ] }
@@ -102,11 +102,11 @@ var TC_ESCUELAS = [
       {
         nivel: 'Secundario',
         grados: [
-          { grado: '1.er año', cuadernillos: [
+          { grado: '1er año', cuadernillos: [
             { id: 'a1-geografia', nombre: 'Geografía', paginas: 37, portada: 'img/escuelas/patagonia/a1-geografia.jpg' },
             { id: 'a1-ingles', nombre: 'Inglés: What\'s Up 1', paginas: 107, portada: 'img/escuelas/patagonia/a1-ingles.jpg' }
           ] },
-          { grado: '2.º año', cuadernillos: [
+          { grado: '2do año', cuadernillos: [
             { id: 'a2-ingles', nombre: 'Inglés: What\'s Up 2', paginas: 107, portada: 'img/escuelas/patagonia/a2-ingles.jpg' }
           ] }
         ]

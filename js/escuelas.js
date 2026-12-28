@@ -79,10 +79,18 @@
         '<p class="lead">Elegí los cuadernillos, mandanos el pedido por WhatsApp y retiralo en el local.</p>' +
       '</div>';
 
-    // Índice de niveles
+    // Índice por grado y año (un botón por grado; si el nivel no tiene grados, va el nombre del nivel)
     var idx = document.getElementById('es-idx');
-    if (niveles.length > 1) {
-      idx.innerHTML = niveles.map(function (n, i) { return '<a class="es-chip" href="#nivel-' + i + '">' + esc(n.nivel) + '</a>'; }).join('');
+    var saltos = [];
+    niveles.forEach(function (n, i) {
+      var gs = n.grados.filter(function (g) { return (g.cuadernillos || []).length; });
+      if (gs.some(function (g) { return g.grado; })) {
+        gs.forEach(function (g, j) { saltos.push({ id: 'grado-' + i + '-' + j, txt: g.grado || n.nivel }); });
+      } else { saltos.push({ id: 'nivel-' + i, txt: n.nivel }); }
+    });
+    if (saltos.length > 1) {
+      idx.innerHTML = '<p class="es-idx__t">Ir a:</p><div class="es-idx__chips">' +
+        saltos.map(function (x) { return '<a class="es-chip" href="#' + x.id + '">' + esc(x.txt) + '</a>'; }).join('') + '</div>';
     } else { idx.hidden = true; }
 
     // Cuadernillos
@@ -90,8 +98,8 @@
     lista.innerHTML = niveles.map(function (n, i) {
       return '<section class="es-nivel" id="nivel-' + i + '" aria-labelledby="t-nivel-' + i + '">' +
         '<h2 class="h2" id="t-nivel-' + i + '">' + esc(n.nivel) + '</h2>' +
-        n.grados.filter(function (g) { return (g.cuadernillos || []).length; }).map(function (g) {
-          return (g.grado ? '<h3 class="es-grado">' + esc(g.grado) + '</h3>' : '') +
+        n.grados.filter(function (g) { return (g.cuadernillos || []).length; }).map(function (g, j) {
+          return (g.grado ? '<h3 class="es-grado" id="grado-' + i + '-' + j + '">' + esc(g.grado) + '</h3>' : '') +
             '<div class="es-grid">' + g.cuadernillos.map(function (c) { return tarjeta(items[c.id]); }).join('') + '</div>';
         }).join('') +
       '</section>';

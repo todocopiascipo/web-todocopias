@@ -37,10 +37,11 @@
 /* Índice de niveles */
 .es-cuad { gap: 24px; padding-top: 32px; }
 .es-volver { align-self: flex-start; min-height: 32px; }
-.es-idx { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px 4px; }
-.es-idx::-webkit-scrollbar { display: none; }
+.es-idx { display: flex; flex-direction: column; gap: 10px; }
 .es-idx[hidden] { display: none; }
-.es-chip { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: var(--radius-pill); border: 1.5px solid var(--azul-principal); color: var(--azul-principal); font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.es-idx__t { font-size: 14px; font-weight: 700; color: var(--gris-texto); }
+.es-idx__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.es-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--radius-pill); border: 1.5px solid var(--azul-principal); color: var(--azul-principal); font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .es-chip:hover { background: var(--azul-principal); color: var(--blanco); }
 
 /* Niveles y grados */
@@ -90,6 +91,7 @@
 .es-input:focus { outline: 2px solid var(--azul-principal); outline-offset: 1px; border-color: var(--azul-principal); }
 .es-aviso { color: #b3261e; font-weight: 700; font-size: 15px; min-height: 1em; }
 .es-aviso:empty { display: none; }
+.es-pago { background: #fff3e0; color: #5c2c03; border-left: 4px solid #e08a1e; border-radius: 10px; padding: 12px 14px; font-size: 15px; line-height: 1.5; }
 .es-enviar { width: 100%; font-family: inherit; cursor: pointer; }
 .es-nota { font-size: 14px; line-height: 1.5; color: var(--gris-texto); }
 @media (max-width: 560px) { .es-pedido { padding: 24px 18px; } }
@@ -100,3 +102,5 @@
 .es-barra__in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; font-size: 16px; }
 .es-con-barra .wa-float { bottom: 82px; }
 .es-con-barra .footer__in { padding-bottom: 170px; }
+@media (max-width: 560px) { .es-chip { font-size: 14px; padding: 0 13px; min-height: 42px; } .es-idx__chips { gap: 6px; } }
+.es-grado, .es-nivel { scroll-margin-top: 120px; }
