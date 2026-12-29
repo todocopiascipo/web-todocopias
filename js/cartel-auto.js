@@ -6,7 +6,7 @@
   var textos = ['c-t1', 'c-t2', 'c-t3'].map(function (id) { return document.getElementById(id); });
   var wa = document.getElementById('c-wa');
   var ANCHO = 548;   /* ancho útil dentro del cartel */
-  var BASE = 60;     /* tamaño máximo de letra de los datos */
+  var BASE = 66;     /* tamaño máximo de letra de los datos */
   var ESTIRAR = 1.35; /* cuánto se pueden ensanchar las letras, como en los carteles de verdad */
 
   /* Las letras de cada línea ocupan todo el ancho que pueden, como en el cartel real */
