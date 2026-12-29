@@ -5,13 +5,22 @@
   var campos = ['c-l1', 'c-l2', 'c-l3'].map(function (id) { return document.getElementById(id); });
   var textos = ['c-t1', 'c-t2', 'c-t3'].map(function (id) { return document.getElementById(id); });
   var wa = document.getElementById('c-wa');
-  var ANCHO = 540;
+  var ANCHO = 548;   /* ancho útil dentro del cartel */
+  var BASE = 60;     /* tamaño máximo de letra de los datos */
+  var ESTIRAR = 1.35; /* cuánto se pueden ensanchar las letras, como en los carteles de verdad */
 
+  /* Las letras de cada línea ocupan todo el ancho que pueden, como en el cartel real */
   function ajustar(t) {
     t.removeAttribute('textLength');
     t.removeAttribute('lengthAdjust');
-    if (t.textContent && t.getComputedTextLength() > ANCHO) {
-      t.setAttribute('textLength', ANCHO);
+    t.setAttribute('font-size', BASE);
+    if (!t.textContent) return;
+    var w = t.getComputedTextLength();
+    if (!w) return;
+    if (w > ANCHO) {
+      t.setAttribute('font-size', Math.floor(BASE * ANCHO / w));
+    } else {
+      t.setAttribute('textLength', Math.min(ANCHO, w * ESTIRAR));
       t.setAttribute('lengthAdjust', 'spacingAndGlyphs');
     }
   }
