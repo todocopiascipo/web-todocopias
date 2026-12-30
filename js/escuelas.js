@@ -4,7 +4,13 @@
   'use strict';
 
   var WHATSAPP = '5492995973790';
-  var ESCUELAS = (window.TC_ESCUELAS || []).filter(function (e) { return e.estado === 'demo' || e.estado === 'activa'; });
+  // Ciclo que se muestra: el activo; si no hay, el de ejemplo.
+  function cicloDe(e) {
+    var cs = e.ciclos || [];
+    return cs.filter(function (c) { return c.estado === 'activo'; })[0] || cs.filter(function (c) { return c.estado === 'ejemplo'; })[0] || null;
+  }
+  var ESCUELAS = (window.TC_ESCUELAS || []).filter(function (e) { return e.estado === 'visible' && cicloDe(e); });
+  window.TC_ESC = { escuelas: ESCUELAS, cicloDe: cicloDe };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -21,16 +27,16 @@
       ? '<img class="' + clase + '" src="' + esc(e.logo) + '" alt="Logo de ' + esc(e.nombre) + '">'
       : '<span class="' + clase + ' es-mono" aria-hidden="true">' + esc(iniciales(e.nombre)) + '</span>';
   }
-  function precio(e, c) { return c.precio != null ? c.precio : (c.paginas || 0) * (e.precioPorPagina || 0); }
 
   /* ---------- escuelas.html: tarjetas de escuelas ---------- */
   function pintarLista(caja) {
     if (!ESCUELAS.length) { caja.innerHTML = '<p class="sub">Muy pronto vas a encontrar acá a las escuelas.</p>'; return; }
     caja.innerHTML = ESCUELAS.map(function (e) {
+      var ci = cicloDe(e);
       return '<article class="card card--border card--link es-school">' +
         '<div class="es-school__logo">' + logoHtml(e, 'es-school__img') + '</div>' +
         '<div class="es-school__txt">' +
-          (e.estado === 'demo' ? '<span class="es-badge">' + esc(e.cartel || 'Ejemplo') + '</span>' : '') +
+          (ci.estado === 'ejemplo' ? '<span class="es-badge">' + esc(ci.cartel || 'Ejemplo') + '</span>' : '') +
           '<h3 class="h3">' + esc(e.nombre) + '</h3>' +
           '<a class="link-cta" href="escuela.html?e=' + encodeURIComponent(e.id) + '">Ver cuadernillos →</a>' +
         '</div></article>';
@@ -49,21 +55,22 @@
       return;
     }
     document.title = 'Cuadernillos de ' + e.nombre + ' | TODOCOPIAS';
+    var ci = cicloDe(e);
 
     // Lista plana de cuadernillos para el pedido
     var items = {};
-    var niveles = (e.niveles || []).filter(function (n) {
+    var niveles = (ci.niveles || []).filter(function (n) {
       return (n.grados || []).some(function (g) { return (g.cuadernillos || []).length; });
     });
     niveles.forEach(function (n) {
       n.grados.forEach(function (g) {
         (g.cuadernillos || []).forEach(function (c) {
-          items[c.id] = { id: c.id, nombre: c.nombre, grado: c.grado || g.grado, nivel: n.nivel, paginas: c.paginas, portada: c.portada, precio: precio(e, c) };
+          items[c.id] = { id: c.id, nombre: c.nombre, grado: c.grado || g.grado, nivel: n.nivel, paginas: c.paginas, portada: c.portada, precio: c.precio || 0 };
         });
       });
     });
 
-    var clave = 'tc-pedido-' + e.id;
+    var clave = 'tc-pedido-' + e.id + '-' + ci.anio;
     var pedido = {};
     try { pedido = JSON.parse(localStorage.getItem(clave)) || {}; } catch (err) { pedido = {}; }
     Object.keys(pedido).forEach(function (k) { if (!items[k] || !(pedido[k] > 0)) delete pedido[k]; });
@@ -74,7 +81,7 @@
     hero.innerHTML =
       '<div class="es-hero__logo">' + logoHtml(e, 'es-hero__img') + '</div>' +
       '<div class="es-hero__txt">' +
-        (e.estado === 'demo' ? '<span class="es-badge es-badge--white">' + esc(e.cartel || 'Ejemplo') + '</span>' : '') +
+        (ci.estado === 'ejemplo' ? '<span class="es-badge es-badge--white">' + esc(ci.cartel || 'Ejemplo') + '</span>' : '') +
         '<h1 class="h1">' + esc(e.nombre) + '</h1>' +
         '<p class="lead">Elegí los cuadernillos, mandanos el pedido por WhatsApp y retiralo en el local.</p>' +
       '</div>';
@@ -197,7 +204,7 @@
         return '• ' + pedido[k] + ' × ' + it.nombre + ' (' + it.grado + ') = ' + pesos(sub).replace('\u00a0', ' ');
       });
       var texto = 'Hola, quiero encargar cuadernillos de ' + e.nombre +
-        (e.estado === 'demo' ? ' (' + (e.cartel || 'Ejemplo') + ')' : '') + ':\n\n' +
+        (ci.estado === 'ejemplo' ? ' (' + (ci.cartel || 'Ejemplo') + ')' : ' (ciclo ' + ci.anio + ')') + ':\n\n' +
         lineas.join('\n') + '\n\nTotal: ' + pesos(suma).replace('\u00a0', ' ') +
         '\nRetira: ' + quien;
       location.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto);
