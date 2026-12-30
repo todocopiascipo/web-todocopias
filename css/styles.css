@@ -78,6 +78,12 @@ h1, h2, h3, p { margin: 0; }
 @media (min-width: 700px) and (max-width: 1000px) { .nav { justify-content: center; } }
 
 /* Portada centrada */
+/* Banner con la foto del local (arriba del inicio). Ancho máximo = ancho del sitio, para que la foto (1080 px) no se estire */
+.banner-local { padding-top: 24px; }
+.banner-local img { width: 100%; height: auto; border-radius: 22px; }
+.banner-local + .intro { padding-top: 40px; }
+@media (max-width: 600px) { .banner-local { padding: 12px 12px 0; } .banner-local img { border-radius: 16px; } .banner-local + .intro { padding-top: 28px; } }
+
 .intro { max-width: 680px; margin: 0 auto; padding: 56px 20px 32px; display: flex; flex-direction: column; align-items: stretch; gap: 24px; text-align: center; }
 /* Todo el bloque mide lo mismo que el logo: un bloque central parejo */
 .intro__brand { margin: 0; display: flex; flex-direction: column; gap: 10px; }
