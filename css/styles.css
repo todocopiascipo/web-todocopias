@@ -80,14 +80,20 @@ h1, h2, h3, p { margin: 0; }
 /* Portada centrada */
 /* Banner con la foto del local (arriba del inicio). Ancho máximo = ancho del sitio, para que la foto (1080 px) no se estire */
 .banner-local { padding-top: 24px; }
-.banner-local__box { position: relative; border-radius: 22px; overflow: hidden; background: var(--azul-profundo); }
-.banner-local__foto { width: 100%; height: auto; }
-.banner-local__brand { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 8%; background: linear-gradient(180deg, rgba(20, 24, 70, .22), rgba(20, 24, 70, .5)); }
-.banner-local__logo { width: min(560px, 100%); height: auto; filter: drop-shadow(0 2px 12px rgba(10, 12, 40, .45)); }
-.banner-local__sub { display: block; width: min(560px, 100%); white-space: nowrap; text-align: center; font-size: clamp(15px, 4.9vw, 32px); font-weight: 700; text-transform: uppercase; color: var(--blanco); line-height: 1.15; text-shadow: 0 2px 12px rgba(10, 12, 40, .55); }
+.banner-local__box { position: relative; display: flex; border-radius: 22px; overflow: hidden; background: var(--azul-profundo); }
+.banner-local__box picture { position: absolute; inset: 0; }
+.banner-local__foto { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.banner-local__in { position: relative; flex: 1; min-height: min(450px, 41.7vw); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 40px 8%; background: linear-gradient(180deg, rgba(20, 24, 70, .25), rgba(20, 24, 70, .55)); }
+.banner-local__brand { margin: 0; width: min(560px, 100%); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.banner-local__logo { width: 100%; height: auto; filter: drop-shadow(0 2px 12px rgba(10, 12, 40, .45)); }
+.banner-local__sub { display: block; width: 100%; white-space: nowrap; text-align: center; font-size: clamp(15px, 4.9vw, 32px); font-weight: 700; text-transform: uppercase; color: var(--blanco); line-height: 1.15; text-shadow: 0 2px 12px rgba(10, 12, 40, .55); }
 .banner-local__sub > span { display: inline-block; }
-.banner-local + .intro { padding-top: 40px; }
-@media (max-width: 600px) { .banner-local { padding: 12px 12px 0; } .banner-local__box { border-radius: 16px; } .banner-local__brand { gap: 8px; padding: 0 9%; } .banner-local + .intro { padding-top: 28px; } }
+.banner-local__btns { width: min(560px, 100%); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.banner-local__btns .btn { width: 100%; padding: 0 16px; box-shadow: 0 4px 16px rgba(10, 12, 40, .3); }
+.banner-local__addr { width: min(560px, 100%); margin: 0; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--blanco); background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .4); border-radius: var(--radius-pill); padding: 12px 20px; font-size: clamp(14px, 2.6vw, 17px); font-weight: 700; line-height: 1.35; text-align: center; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.banner-local__addr svg { width: 20px; height: 20px; flex-shrink: 0; }
+.banner-local + .intro { padding-top: 36px; }
+@media (max-width: 600px) { .banner-local { padding: 12px 12px 0; } .banner-local__box { border-radius: 16px; } .banner-local__in { gap: 14px; padding: 32px 20px; } .banner-local__btns { grid-template-columns: minmax(0, 1fr); } .banner-local__addr { border-radius: 18px; } .banner-local + .intro { padding-top: 28px; } }
 
 .intro { max-width: 680px; margin: 0 auto; padding: 56px 20px 32px; display: flex; flex-direction: column; align-items: stretch; gap: 24px; text-align: center; }
 /* Todo el bloque mide lo mismo que el logo: un bloque central parejo */
