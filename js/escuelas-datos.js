@@ -1,8 +1,8 @@
 /* TODOCOPIAS — datos de la sección Escuelas
    =====================================================================
-   Para sumar una escuela: copiá un bloque { ... } de la lista TC_ESCUELAS,
-   cambiale los datos y guardá. No hace falta tocar nada más.
-   (Más adelante esto se va a cargar desde el portal del local.)
+   IMPORTANTE: las escuelas ahora se cargan desde el Portal de Escuelas (todocopias.com/portal/).
+   Este archivo solo se usa si el portal todavía no guardó nada, y como punto de partida
+   la primera vez que se entra al portal. Los cambios hechos acá no pisan lo cargado en el portal.
 
    Escuela
      estado: 'visible'  → aparece en la web

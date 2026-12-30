@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de Escuelas | TODOCOPIAS</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="portal.css?v=1">
+</head>
+<body>
+
+<!-- INGRESO -->
+<main class="pt-login" id="v-entrar" hidden>
+  <form class="pt-login__box" id="f-entrar">
+    <img src="../img/logo-gradiente.svg" alt="TODOCOPIAS" width="198" height="22">
+    <h1>Portal de Escuelas</h1>
+    <p class="pt-muted">Para cargar escuelas y cuadernillos.</p>
+    <label class="pt-field"><span>Contraseña del local</span>
+      <input type="password" id="i-clave" autocomplete="current-password" required></label>
+    <p class="pt-err" id="e-entrar" role="alert"></p>
+    <button class="pt-btn pt-btn--pri" type="submit">Entrar</button>
+  </form>
+</main>
+
+<!-- PORTAL -->
+<div id="v-app" hidden>
+  <header class="pt-top">
+    <a class="pt-top__brand" href="#" id="a-inicio"><img src="../img/logo-blanco.svg" alt="TODOCOPIAS" width="160" height="18"><span>Portal de Escuelas</span></a>
+    <span class="pt-estado" id="estado" aria-live="polite"></span>
+    <nav class="pt-top__nav">
+      <button type="button" class="pt-link" id="b-clave">Cambiar contraseña</button>
+      <button type="button" class="pt-link" id="b-salir">Salir</button>
+    </nav>
+  </header>
+  <main class="pt-main" id="main"></main>
+</div>
+
+<!-- Escuela nueva / editar -->
+<dialog class="pt-dlg" id="d-escuela">
+  <form method="dialog" class="pt-dlg__box" id="f-escuela">
+    <h2 id="t-escuela">Nueva escuela</h2>
+    <label class="pt-field"><span>Nombre de la escuela</span><input id="i-esc-nombre" maxlength="100" required placeholder="Ej.: Colegio Patagonia"></label>
+    <div class="pt-field"><span>Logo o escudo (opcional)</span>
+      <div class="pt-logo-pick">
+        <div class="pt-logo-prev" id="p-esc-logo"></div>
+        <label class="pt-btn">Elegir imagen<input type="file" id="i-esc-logo" accept="image/*" hidden></label>
+        <button type="button" class="pt-link" id="b-esc-sinlogo">Quitar</button>
+      </div>
+    </div>
+    <p class="pt-muted pt-small" id="n-esc-id"></p>
+    <p class="pt-err" id="e-escuela" role="alert"></p>
+    <div class="pt-dlg__btns">
+      <button type="button" class="pt-btn" data-cerrar>Cancelar</button>
+      <button type="submit" class="pt-btn pt-btn--pri" value="ok">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Ciclo nuevo -->
+<dialog class="pt-dlg" id="d-ciclo">
+  <form method="dialog" class="pt-dlg__box" id="f-ciclo">
+    <h2>Nuevo ciclo</h2>
+    <p class="pt-muted">Un ciclo es un año escolar. Empieza "En preparación": no se ve en la web hasta que lo actives.</p>
+    <label class="pt-field"><span>Año</span><input id="i-ciclo-anio" inputmode="numeric" maxlength="20" required placeholder="2027"></label>
+    <label class="pt-check" id="w-ciclo-copiar"><input type="checkbox" id="i-ciclo-copiar"> <span>Copiar la lista de cuadernillos de <b id="n-ciclo-copiar"></b> (nombres, grados y precios, sin las portadas)</span></label>
+    <p class="pt-err" id="e-ciclo" role="alert"></p>
+    <div class="pt-dlg__btns">
+      <button type="button" class="pt-btn" data-cerrar>Cancelar</button>
+      <button type="submit" class="pt-btn pt-btn--pri" value="ok">Crear ciclo</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Cuadernillo -->
+<dialog class="pt-dlg pt-dlg--ancho" id="d-cu">
+  <form method="dialog" class="pt-dlg__box" id="f-cu">
+    <h2 id="t-cu">Agregar cuadernillo</h2>
+    <div class="pt-cu-form">
+      <div class="pt-cu-form__datos">
+        <label class="pt-field"><span>Nivel</span>
+          <select id="i-cu-nivel">
+            <option>Inicial</option><option>Primario</option><option>Secundario</option><option>Comunicaciones</option><option>Otros</option>
+          </select></label>
+        <label class="pt-field"><span>Grado, sala o año</span><input id="i-cu-grado" list="l-grados" maxlength="40" placeholder="Ej.: 1er grado"></label>
+        <datalist id="l-grados"></datalist>
+        <label class="pt-field"><span>Título</span><input id="i-cu-nombre" maxlength="100" required placeholder="Ej.: Cuadernillo de Lenguaje"></label>
+        <div class="pt-row">
+          <label class="pt-field"><span>Precio final ($)</span><input id="i-cu-precio" inputmode="numeric" required placeholder="12600"></label>
+          <label class="pt-field"><span>Páginas (opcional)</span><input id="i-cu-paginas" inputmode="numeric" maxlength="5"></label>
+        </div>
+      </div>
+      <div class="pt-cu-form__tapa">
+        <span class="pt-field__lbl">Portada</span>
+        <div class="pt-tapa" id="p-cu-tapa"></div>
+        <div class="pt-pdfnav" id="w-pdf" hidden>
+          <button type="button" class="pt-btn pt-btn--sm" id="b-pdf-ant" aria-label="Página anterior">‹</button>
+          <span id="n-pdf">Página 1 de 1</span>
+          <button type="button" class="pt-btn pt-btn--sm" id="b-pdf-sig" aria-label="Página siguiente">›</button>
+        </div>
+        <p class="pt-muted pt-small" id="n-pdf-ayuda" hidden>Pasá las páginas hasta la portada. Se guarda solo esa página como imagen, nunca el PDF.</p>
+        <label class="pt-btn">Subir imagen o PDF<input type="file" id="i-cu-archivo" accept="image/*,application/pdf" hidden></label>
+        <button type="button" class="pt-link" id="b-cu-sintapa">Quitar portada</button>
+      </div>
+    </div>
+    <p class="pt-err" id="e-cu" role="alert"></p>
+    <div class="pt-dlg__btns">
+      <button type="button" class="pt-btn" data-cerrar>Cancelar</button>
+      <button type="submit" class="pt-btn pt-btn--pri" value="ok" id="b-cu-ok">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Contraseña -->
+<dialog class="pt-dlg" id="d-clave">
+  <form method="dialog" class="pt-dlg__box" id="f-clave">
+    <h2>Cambiar contraseña</h2>
+    <p class="pt-muted">Es una sola para todo el local. Después de cambiarla, avisale la nueva a quien use el portal.</p>
+    <label class="pt-field"><span>Contraseña actual</span><input type="password" id="i-clave-act" autocomplete="current-password" required></label>
+    <label class="pt-field"><span>Contraseña nueva (mínimo 8 caracteres)</span><input type="password" id="i-clave-nue" autocomplete="new-password" minlength="8" required></label>
+    <p class="pt-err" id="e-clave" role="alert"></p>
+    <div class="pt-dlg__btns">
+      <button type="button" class="pt-btn" data-cerrar>Cancelar</button>
+      <button type="submit" class="pt-btn pt-btn--pri" value="ok">Cambiar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="portal.js?v=1"></script>
+</body>
+</html>

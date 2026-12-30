@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="css/cartel-escuela.css?v=1">
 </head>
 <body>
-<!-- Cartel A4 para pegar en la escuela: se arma solo con js/escuelas-datos.js (cartel-escuela.html?e=<id>) -->
+<!-- Cartel A4 para pegar en la escuela: se arma solo con los datos del Portal de Escuelas (cartel-escuela.html?e=<id>) -->
 <div class="cq-bar">
   <a href="escuelas-directivos.html">← Volver</a>
   <button type="button" onclick="window.print()">Imprimir cartel</button>
@@ -44,9 +44,9 @@
 
 <script src="js/qrcode.js?v=1"></script>
 <script src="js/escuelas-datos.js?v=4"></script>
-<script src="js/escuelas.js?v=3"></script>
+<script src="js/escuelas.js?v=4"></script>
 <script>
-(function () {
+TC_ESC_LISTO(function () {
   var id = new URLSearchParams(location.search).get('e');
   var e = (window.TC_ESC ? TC_ESC.escuelas : []).filter(function (x) { return x.id === id; })[0];
   var hoja = document.getElementById('cq-hoja');
@@ -59,7 +59,7 @@
   var qr = qrcode(0, 'M'); qr.addData(url); qr.make();
   document.getElementById('cq-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
   document.getElementById('cq-url').textContent = url.replace('https://', '');
-})();
+});
 </script>
 </body>
 </html>

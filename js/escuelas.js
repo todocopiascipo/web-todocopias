@@ -1,16 +1,49 @@
 /* TODOCOPIAS — sección Escuelas: lista de escuelas, cuadernillos y pedido por WhatsApp.
-   Los datos están en js/escuelas-datos.js (no hace falta tocar este archivo para sumar escuelas). */
+   Los datos se cargan desde el Portal de Escuelas (/portal/) y quedan en datos-escuelas/escuelas.json.
+   Si ese archivo todavía no existe, se usan los de js/escuelas-datos.js. */
 (function () {
   'use strict';
 
   var WHATSAPP = '5492995973790';
+  var NIVELES = ['Inicial', 'Primario', 'Secundario', 'Comunicaciones', 'Otros'];
+  var SIN_GRADOS = ['Comunicaciones', 'Otros'];   // niveles que se muestran sin subtítulo por grado
+  var ESCUELAS = [];
+  var listos = [];
+  // Para otras páginas (cartel con QR): TC_ESC_LISTO(function (esc) { ... })
+  window.TC_ESC_LISTO = function (fn) { if (listos) listos.push(fn); else fn(window.TC_ESC); };
+
   // Ciclo que se muestra: el activo; si no hay, el de ejemplo.
   function cicloDe(e) {
     var cs = e.ciclos || [];
     return cs.filter(function (c) { return c.estado === 'activo'; })[0] || cs.filter(function (c) { return c.estado === 'ejemplo'; })[0] || null;
   }
-  var ESCUELAS = (window.TC_ESCUELAS || []).filter(function (e) { return e.estado === 'visible' && cicloDe(e); });
-  window.TC_ESC = { escuelas: ESCUELAS, cicloDe: cicloDe };
+  function numGrado(g) { var m = String(g || '').match(/\d+/); return m ? +m[0] : 999; }
+
+  // Formato del portal (lista simple de cuadernillos) → niveles > grados > cuadernillos
+  function desdePortal(d) {
+    return (d.escuelas || []).map(function (e) {
+      return {
+        id: e.id, nombre: e.nombre, estado: e.oculta ? 'oculta' : 'visible', logo: e.logo,
+        ciclos: (e.ciclos || []).map(function (c) {
+          var niv = {};
+          (c.cuadernillos || []).forEach(function (q) {
+            if (q.oculto) return;
+            var n = q.nivel || 'Otros', g = SIN_GRADOS.indexOf(n) >= 0 ? '' : (q.grado || '');
+            niv[n] = niv[n] || {};
+            (niv[n][g] = niv[n][g] || []).push({ id: q.id, nombre: q.nombre, grado: q.grado, paginas: q.paginas, precio: q.precio, portada: q.portada });
+          });
+          var niveles = Object.keys(niv).sort(function (a, b) {
+            var ia = NIVELES.indexOf(a), ib = NIVELES.indexOf(b);
+            return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+          }).map(function (n) {
+            return { nivel: n, grados: Object.keys(niv[n]).sort(function (a, b) { return numGrado(a) - numGrado(b) || a.localeCompare(b); })
+              .map(function (g) { return { grado: g, cuadernillos: niv[n][g] }; }) };
+          });
+          return { anio: c.anio, estado: c.estado, cartel: c.cartel, niveles: niveles };
+        })
+      };
+    });
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -213,8 +246,19 @@
     pintar();
   }
 
-  var caja = document.getElementById('es-escuelas');
-  if (caja) pintarLista(caja);
-  var raiz = document.getElementById('es-raiz');
-  if (raiz) pintarEscuela(raiz);
+  function iniciar(lista) {
+    ESCUELAS = lista.filter(function (e) { return e.estado === 'visible' && cicloDe(e); });
+    window.TC_ESC = { escuelas: ESCUELAS, cicloDe: cicloDe };
+    var caja = document.getElementById('es-escuelas');
+    if (caja) pintarLista(caja);
+    var raiz = document.getElementById('es-raiz');
+    if (raiz) pintarEscuela(raiz);
+    var cola = listos; listos = null;
+    cola.forEach(function (fn) { fn(window.TC_ESC); });
+  }
+
+  fetch('datos-escuelas/escuelas.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { return desdePortal(d); }, function () { return window.TC_ESCUELAS || []; })
+    .then(iniciar);
 })();
