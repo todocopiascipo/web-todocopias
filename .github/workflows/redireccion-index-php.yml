@@ -1,0 +1,122 @@
+name: Redireccion index.php (una sola vez)
+
+# Pedido de Copi (30/12/2026): todocopias.com/index.php -> https://todocopias.com/ con 301.
+# Solo corre en la rama redireccion-index-php. Guarda copia del .htaccess actual,
+# agrega el bloque arriba, prueba, y si algo falla vuelve a poner el original.
+on:
+  push:
+    branches: [redireccion-index-php]
+    paths: [.github/workflows/redireccion-index-php.yml]
+
+jobs:
+  redireccion:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_DIR: ${{ secrets.FTP_DIR }}
+    steps:
+      - name: Preparar
+        run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y lftp >/dev/null
+          mkdir -p w
+          cat > w/bloque.txt <<'BLOQUE'
+          # BEGIN TODOCOPIAS: index.php viejo -> web nueva (30/12/2026)
+          # Solo redirige cuando alguien pide /index.php en el navegador.
+          # Conserva ?utm_source=... y cualquier otro parametro.
+          <IfModule mod_rewrite.c>
+          RewriteEngine On
+          RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+index\.php[\s?] [NC]
+          RewriteRule ^index\.php$ https://todocopias.com/ [R=301,L,NC]
+          </IfModule>
+          # END TODOCOPIAS
+
+          BLOQUE
+          cat > w/pruebas.sh <<'PRUEBAS'
+          probar() {
+            r=$(curl -sS -o /tmp/b -m 30 -w '%{http_code}|%{redirect_url}' "$1" || echo "ERR|")
+            f=$(curl -sS -L --max-redirs 6 -o /tmp/f -m 30 -w '%{http_code}|%{num_redirects}|%{url_effective}' "$1" || echo "ERR")
+            t=$(grep -o -i '<title>[^<]*' /tmp/f 2>/dev/null | head -1 | sed 's/<title>//I')
+            echo "$1|$r|$f|$t"
+          }
+          for u in \
+            https://todocopias.com/index.php \
+            "https://todocopias.com/index.php?utm_source=prueba&utm_medium=test" \
+            http://todocopias.com/index.php \
+            "http://todocopias.com/index.php?utm_source=prueba" \
+            https://www.todocopias.com/index.php \
+            "https://www.todocopias.com/index.php?utm_campaign=x" \
+            http://www.todocopias.com/index.php \
+            https://todocopias.com/INDEX.PHP \
+            https://todocopias.com/ \
+            "https://todocopias.com/?utm_source=prueba" \
+            https://www.todocopias.com/ \
+            http://todocopias.com/ \
+            https://todocopias.com/index.html \
+            https://todocopias.com/impresiones.html \
+            https://todocopias.com/escuelas.html \
+            https://todocopias.com/catalogo.html \
+            https://todocopias.com/css/styles.css \
+            https://todocopias.com/portal/ \
+            https://todocopias.com/portal/api.php \
+            https://todocopias.com/contacto.php \
+            https://todocopias.com/sitemap.xml \
+            https://todocopias.com/no-existe-123 ; do probar "$u"; done
+          PRUEBAS
+          echo "Servidor web:"; curl -sS -I -m 30 https://todocopias.com/ | grep -i -E '^(server|x-powered-by)' || true
+
+      - name: Pruebas antes
+        run: bash w/pruebas.sh | tee w/antes.txt
+
+      - name: Leer y guardar copia del .htaccess
+        run: |
+          cd w
+          ftp() { printf 'set ftp:ssl-allow no\nset net:max-retries 2\nset net:timeout 20\nset cmd:fail-exit yes\nopen --env-password -u "%s" "%s"\ncd "%s"\n%s\n' "$FTP_USERNAME" "$FTP_SERVER" "$FTP_DIR" "$1" > s.lftp; lftp -f s.lftp; }
+          ftp "cls -a -1" > listado.txt
+          grep -qx 'index.html' listado.txt || { echo "No encuentro index.html en la carpeta: no toco nada"; exit 1; }
+          echo "index.php en la carpeta: $(grep -qx 'index.php' listado.txt && echo si || echo no)"
+          if grep -qx '.htaccess' listado.txt; then
+            ftp "get .htaccess -o htaccess-original.txt"
+            echo "existia=si" > estado.txt
+            echo ".htaccess existente: $(wc -l < htaccess-original.txt) lineas"
+          else
+            : > htaccess-original.txt
+            echo "existia=no" > estado.txt
+            echo "No habia .htaccess"
+          fi
+          if grep -q 'BEGIN TODOCOPIAS: index.php' htaccess-original.txt; then echo "El bloque ya estaba: no cambio nada"; echo "yaestaba=si" >> estado.txt; exit 0; fi
+          cat bloque.txt htaccess-original.txt > htaccess-nuevo.txt
+          if grep -q 'existia=si' estado.txt; then
+            ftp "put htaccess-original.txt -o .htaccess-copia-2026-12-30"
+            ftp "cls -a -1" | grep -qx '.htaccess-copia-2026-12-30' && echo "Copia guardada en el servidor: .htaccess-copia-2026-12-30"
+          fi
+          ftp "put htaccess-nuevo.txt -o .htaccess"
+          echo "Bloque agregado arriba del .htaccess"
+
+      - name: Pruebas despues (y volver atras si algo falla)
+        run: |
+          cd w
+          if grep -q 'yaestaba=si' estado.txt; then echo "Nada que probar distinto"; fi
+          sleep 5
+          bash pruebas.sh | tee despues.txt
+          ok=1
+          chk() { if eval "$1"; then echo "OK  $2"; else echo "MAL $2"; ok=0; fi; }
+          line() { awk -F'|' -v u="$1" '$1==u{print; exit}' despues.txt; }
+          chk '[[ "$(line "https://todocopias.com/index.php?utm_source=prueba&utm_medium=test")" == *"|301|https://todocopias.com/?utm_source=prueba&utm_medium=test|"* ]]' "index.php con UTM -> 301 a la raiz con UTM"
+          for u in https://todocopias.com/index.php http://todocopias.com/index.php https://www.todocopias.com/index.php http://www.todocopias.com/index.php "http://todocopias.com/index.php?utm_source=prueba" "https://www.todocopias.com/index.php?utm_campaign=x"; do
+            chk '[[ "$(line "$u")" == *"|200|"*"TODOCOPIAS | Fotocopias"* ]] && (( $(line "$u" | cut -d"|" -f5) <= 2 ))' "$u -> web nueva, sin bucle"
+          done
+          # El resto tiene que dar igual que antes (codigo y titulo)
+          for u in https://todocopias.com/ "https://todocopias.com/?utm_source=prueba" https://www.todocopias.com/ http://todocopias.com/ https://todocopias.com/index.html https://todocopias.com/impresiones.html https://todocopias.com/escuelas.html https://todocopias.com/catalogo.html https://todocopias.com/css/styles.css https://todocopias.com/portal/ https://todocopias.com/portal/api.php https://todocopias.com/contacto.php https://todocopias.com/sitemap.xml https://todocopias.com/no-existe-123; do
+            a=$(awk -F'|' -v u="$u" '$1==u{print $2"|"$3"|"$4"|"$5"|"$7; exit}' antes.txt); d=$(awk -F'|' -v u="$u" '$1==u{print $2"|"$3"|"$4"|"$5"|"$7; exit}' despues.txt)
+            chk '[[ "$a" == "$d" ]]' "$u igual que antes ($d)"
+          done
+          if [[ $ok == 0 ]]; then
+            echo "Algo fallo: vuelvo a poner el .htaccess original"
+            ftp() { printf 'set ftp:ssl-allow no\nset net:max-retries 2\nset net:timeout 20\nset cmd:fail-exit yes\nopen --env-password -u "%s" "%s"\ncd "%s"\n%s\n' "$FTP_USERNAME" "$FTP_SERVER" "$FTP_DIR" "$1" > s.lftp; lftp -f s.lftp; }
+            if grep -q 'existia=si' estado.txt; then ftp "put htaccess-original.txt -o .htaccess"; else ftp "rm .htaccess"; fi
+            sleep 5; bash pruebas.sh | tee restaurado.txt
+            exit 1
+          fi
+          echo "Todo bien"
