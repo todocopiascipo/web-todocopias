@@ -1,0 +1,68 @@
+/* TODOCOPIAS — Calendarios de escritorio (se suma a agendas.css) */
+.cal-size { font-size: 16px; font-weight: 700; color: var(--gris-texto); }
+.cal-details { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.cal-details figure { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.cal-details img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 20px; }
+.cal-details--ancho { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.cal-details--ancho img { aspect-ratio: 16 / 9; }
+.cal-models { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.cal-split { display: grid; gap: 32px 56px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: center; }
+.cal-split img { width: 100%; max-width: 460px; height: auto; border-radius: 24px; }
+.cal-list { margin: 0; display: flex; flex-direction: column; gap: 20px; }
+.cal-list dt { font-size: 19px; font-weight: 700; color: var(--azul-principal); }
+.cal-list dd { margin: 2px 0 0; font-size: 16px; line-height: 1.5; }
+#armar-calendario .choice[hidden] { display: none; }
+.cal-details figcaption { font-size: 16px; line-height: 1.5; }
+.cal-details b { display: block; font-size: 19px; color: var(--azul-principal); }
+#cal-ayuda, #armar-calendario .choices + .step__hint { margin-top: 0; }
+#armar-calendario .step[hidden] { display: none; }
+@media (max-width: 420px) { #armar-calendario .choice span { padding: 0 16px; } }
+
+/* Modelos en lista: un bloque alargado por tipo, con fotos chicas (31/12/2026) */
+.cal-blocks { display: flex; flex-direction: column; gap: 24px; }
+.cal-block { border: 2px solid var(--gris-borde); border-radius: 24px; background: var(--blanco); padding: 28px; display: flex; flex-direction: column; gap: 20px; }
+.cal-block__head h3 { font-size: 24px; line-height: 1.2; font-weight: 800; color: var(--azul-principal); margin: 0; }
+.cal-block__head p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: var(--gris-texto); }
+.cal-items { display: flex; flex-direction: column; }
+.cal-item { display: flex; align-items: center; gap: 20px; padding: 16px 0; border-top: 1px solid var(--gris-borde); }
+.cal-item__img { width: 120px; height: 90px; flex: none; object-fit: cover; border-radius: 14px; background: var(--gris-fondo); }
+.cal-item__body { flex: 1; min-width: 0; }
+.cal-item__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.cal-item h4 { margin: 0; font-size: 19px; font-weight: 800; color: var(--azul-profundo); }
+.cal-item p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
+.cal-item .btn { flex: none; }
+.cal-feats { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--gris-borde); display: grid; gap: 14px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.cal-feats li { font-size: 14px; line-height: 1.45; padding-left: 14px; border-left: 3px solid var(--azul-principal); }
+.cal-feats img, .cal-feats__icon { width: 56px; height: 56px; flex: none; object-fit: cover; border-radius: 12px; }
+.cal-feats__icon { display: flex; align-items: center; justify-content: center; background: var(--gris-fondo); color: var(--azul-principal); }
+.cal-feats__icon svg { width: 28px; height: 28px; }
+.cal-feats b { display: block; font-size: 15px; color: var(--azul-principal); }
+@media (max-width: 600px) {
+  .cal-block { padding: 20px; }
+  .cal-item { flex-wrap: wrap; gap: 14px; }
+  .cal-item__img { width: 96px; height: 72px; }
+  .cal-item .btn { width: 100%; }
+}
+/* Datos de cada tipo: viñetas abajo del título (31/12/2026) */
+.cal-data { margin: 12px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.5; }
+.cal-data li::marker { color: var(--azul-principal); }
+/* Íconos simples en lugar de fotos en cada modelo (31/12/2026) */
+.cal-item__art { width: 120px; height: 90px; flex: none; border-radius: 14px; background: var(--gris-fondo); display: flex; align-items: center; justify-content: center; }
+.cal-item__art svg { width: 100%; height: 100%; }
+@media (max-width: 600px) { .cal-item__art { width: 96px; height: 72px; } }
+/* Campo "Otro" con descripción (31/12/2026) */
+.cal-otro { display: flex; flex-direction: column; gap: 6px; }
+.cal-otro[hidden] { display: none; }
+.cal-otro__label { font-size: 14px; font-weight: 700; color: var(--azul-profundo); }
+.cal-otro textarea { width: 100%; max-width: 520px; font: inherit; font-size: 16px; padding: 12px 14px; border: 2px solid var(--gris-borde); border-radius: 14px; resize: vertical; }
+.cal-otro textarea:focus { outline: none; border-color: var(--azul-principal); }
+.cal-otro__count { font-size: 13px; color: var(--gris-texto); }
+/* Paso 1: barra de selección con el dibujito del modelo elegido abajo (31/12/2026) */
+.cal-select { position: relative; display: block; max-width: 520px; }
+.cal-select select { width: 100%; appearance: none; -webkit-appearance: none; font: inherit; font-size: 16px; font-weight: 700; color: var(--azul-profundo); background: var(--blanco); border: 2px solid var(--azul-principal); border-radius: 14px; padding: 14px 48px 14px 18px; cursor: pointer; }
+.cal-select select:focus-visible { outline: 2px solid var(--azul-principal); outline-offset: 3px; }
+.cal-select::after { content: ""; position: absolute; right: 20px; top: 50%; width: 10px; height: 10px; border-right: 3px solid var(--azul-principal); border-bottom: 3px solid var(--azul-principal); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.cal-elegido { width: 200px; height: 150px; border-radius: 18px; background: var(--gris-fondo); display: flex; align-items: center; justify-content: center; }
+.cal-elegido svg { width: 100%; height: 100%; }
+.cal-unidades { margin: 0; font-size: 15px; color: var(--gris-texto); }
+.cal-unidades b { color: var(--azul-principal); }
